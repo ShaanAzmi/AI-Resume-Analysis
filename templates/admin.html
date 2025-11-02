@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SmartCV Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <h1>SmartCV Analyzer - Admin</h1>
+            </div>
+            <nav>
+                <a href="/">Home</a>
+                <a href="#" id="logoutBtn" style="display: none;">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <section id="loginSection" class="admin-login">
+        <div class="container">
+            <div class="login-card">
+                <h2>Admin Login</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Login</button>
+                    <div id="loginError" class="error-message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboardSection" class="admin-dashboard" style="display: none;">
+        <div class="container">
+            <h2>Analytics Dashboard</h2>
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-content">
+                        <h4>Total Analyses</h4>
+                        <div class="stat-value" id="totalAnalyses">0</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <div class="stat-content">
+                        <h4>Avg Overall Score</h4>
+                        <div class="stat-value" id="avgOverallScore">0</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-robot"></i></div>
+                    <div class="stat-content">
+                        <h4>Avg ATS Score</h4>
+                        <div class="stat-value" id="avgAtsScore">0</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-comments"></i></div>
+                    <div class="stat-content">
+                        <h4>Total Feedback</h4>
+                        <div class="stat-value" id="totalFeedback">0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Role Distribution</h3>
+                    <canvas id="roleChart"></canvas>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Experience Level Distribution</h3>
+                    <canvas id="experienceChart"></canvas>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>User Ratings</h3>
+                    <canvas id="ratingChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Recent Analyses -->
+            <div class="data-card">
+                <h3>Recent Analyses</h3>
+                <div class="table-container">
+                    <table id="recentTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Predicted Role</th>
+                                <th>Score</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- All Data -->
+            <div class="data-card">
+                <h3>All Analysis Data</h3>
+                <button id="downloadBtn" class="btn-secondary">
+                    <i class="fas fa-download"></i> Download CSV
+                </button>
+                <div class="table-container">
+                    <table id="allDataTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Role</th>
+                                <th>Experience</th>
+                                <th>Score</th>
+                                <th>ATS Score</th>
+                                <th>Skills Count</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allDataTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 SmartCV Analyzer. Admin Dashboard.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>
+
